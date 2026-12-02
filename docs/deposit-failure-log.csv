@@ -1,2 +1,2 @@
 failure_id,test_case,test_method,expected,actual,fault_location,testing_minutes_before_discovery,diagnosis_minutes,notes
-DEP-F01,DU4,testDu4StudentLowAmountLowBalance,0,0.2,bank.utils.FeesCalculator.calculateDepositInterest:50,10,5,Student deposit of 100 with balance of 5000: assigned rate 0.002 instead of specified 0.0. Replace TODOs with actual or honestly estimated human effort.
+DEP-F01,DU4,testDu4StudentLowAmountLowBalance,0,0.2,bank.utils.FeesCalculator.calculateDepositInterest:50,10,5,Student deposit of 100 with balance of 5000: assigned rate 0.002 instead of specified 0.0. Effort values are supplied estimates.

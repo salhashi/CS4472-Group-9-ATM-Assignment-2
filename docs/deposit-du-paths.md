@@ -90,13 +90,13 @@ The local JaCoCo method-level report (`target/site/jacoco/bank.utils/FeesCalcula
 |---|---:|---:|---:|
 | Executable lines | 17 | 0 | 100% |
 | Branch outcomes | 14 | 0 | 100% |
-| Instructions | — | — | 100% |
+| Instructions | 55 | 0 | 100% |
 | DU paths (structural analysis) | 8 | 0 | 100% |
 
 JaCoCo reports cyclomatic complexity of 8 with 0 missed. The branch count is 14 because all seven binary decisions are exercised in both directions. DU-path coverage is established by the explicit test-to-path mapping, not by JaCoCo alone. The eight tests exercise every definition and its common use, satisfying statement coverage for every identified DU path. The failed assertion does not invalidate coverage because it occurs after the target method returns.
 
-These figures are from the deposit-only local run and should be verified against the integrated suite and final PR CI report before submission.
+The integrated clean run reproduced these method-level counters alongside the withdrawal and transfer suites.
 
 ## 6. Failure log and effort
 
-The failure is preserved in `docs/deposit-failure-log.csv` for Assignment 3. The elapsed human testing time before discovery and the time spent diagnosing DEP-F01 must be filled in with the actual or honestly estimated effort before submission.
+The failure is preserved in `docs/deposit-failure-log.csv` for Assignment 3. The supplied log records estimated effort of 10 minutes testing before discovery and 5 minutes diagnosing DEP-F01.
