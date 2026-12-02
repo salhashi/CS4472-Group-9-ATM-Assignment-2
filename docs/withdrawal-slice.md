@@ -43,7 +43,7 @@ Summary of slice elements:
 - Expected fees come from the Assignment 2 withdrawal rules:
   - Students: 0% on weekends (Saturday, Sunday) and 0.1% on weekdays.
   - Nonstudents: 0.2% for balance below $1000, 0.1% for balance from $1000 to below $10000, and 0% for balance above $10000.
-- The assignment wording leaves `accountBalance == 10000` unspecified ("below 10000" vs. "above 10000"). Case W7 tests `$10000` assuming a 0% fee at equality, matching the `else` branch in the code. This assumption should be confirmed with the TA.
+- The assignment wording leaves `accountBalance == 10000` unspecified ("below 10000" vs. "above 10000"). Case W7 tests `$10000` assuming a 0% fee at equality, matching the `else` branch in the code. This equality case is reported under the stated assumption.
 - All cases use a positive withdrawal amount (`$500.00`) so any wrong nonzero rate would change the returned fee.
 - Returned values are unrounded `double`s, compared with a `1e-9` tolerance.
 - Tests call `calculateWithdrawalFee` directly without mocks.
@@ -62,7 +62,7 @@ Tests are in `src/test/java/bank/utils/WithdrawalSliceTest.java`.
 | W6 | `nonStudentAbove10000` | 500.00 | 15000.00 | false | `WEDNESDAY` | 0% | 0.00 | 0.00 | Pass | S1, S2, S3(F), S7(F), S9(F), S11, S12, S13 |
 | W7 | `nonStudentAt10000` | 500.00 | 10000.00 | false | `WEDNESDAY` | 0% (assumed) | 0.00 | 0.00 | Pass | S1, S2, S3(F), S7(F), S9(F), S11, S12, S13 |
 
-W1, W2, and W3 together exercise both operands of the short-circuit `||` at S4 (L12): W1 short-circuits on `SATURDAY`, W2 evaluates `SUNDAY` after `SATURDAY` is false, and W3 evaluates both false. Across W1-W7, every statement in the slice (S1-S13) is executed, giving 100% statement coverage of the slice.
+W1, W2, and W3 together exercise both operands of the short-circuit `||` at S4 (L12): W1 short-circuits on `SATURDAY`, W2 evaluates `SUNDAY` after `SATURDAY` is false, and W3 evaluates both false. Across W1-W7, every executable slice statement S3-S13 is exercised. S1 identifies the parameters and S2 the uninitialized declaration. This gives 100% statement coverage of the executable slice.
 
 ## 4. Fault localization and testing time
 
@@ -87,7 +87,7 @@ mvn -B clean -Dmaven.test.failure.ignore=true test
 Results:
 - Targeted run (`WithdrawalSliceTest`): 7 tests run, 0 failures, 0 errors, 0 skipped.
 - Checkstyle: 0 violations.
-- Clean full suite (on top of `dev`): 26 tests run, 16 failures (all in `TransferBasisPathTest`), 0 errors, 0 skipped.
+- Integrated clean full suite: 34 tests run, 17 assertion failures (16 transfer and one deposit), 0 errors, 0 skipped.
 
 JaCoCo per-method counters for `FeesCalculator.calculateWithdrawalFee` (identical in both the targeted run and the clean full suite):
 
